@@ -2,8 +2,7 @@
 """
 import sys
 
-# Standard encoding for text/binary conversions in the compat layer.
-# Matches the default encoding used by simplejson for JSON documents.
+# Standard encoding for decoding JSON bytes into text in the compat layer.
 COMPAT_ENCODING = 'utf-8'
 
 if sys.version_info[0] < 3:
@@ -26,8 +25,8 @@ else:
     PY3 = True
     from importlib import reload as reload_module
     def b(s):
-        """Convert a text string to bytes using the compat layer encoding."""
-        return bytes(s, COMPAT_ENCODING)
+        """Convert a text string to bytes without changing byte values."""
+        return bytes(s, 'latin1')
     from io import StringIO, BytesIO
     text_type = str
     binary_type = bytes
@@ -50,8 +49,12 @@ def ensure_text(s, encoding=None):
     if isinstance(s, text_type):
         return s
     if isinstance(s, memoryview):
+        s = s.tobytes()
+    elif isinstance(s, bytearray):
         s = bytes(s)
-    if isinstance(s, (bytes, bytearray)):
+    elif type(s) is not bytes and isinstance(s, binary_type):
+        s = memoryview(s).tobytes()
+    if isinstance(s, bytes):
         return s.decode(encoding)
     raise TypeError(
         'expected text or bytes-like object, not %s' % type(s).__name__
