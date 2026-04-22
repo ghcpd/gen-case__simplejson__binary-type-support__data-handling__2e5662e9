@@ -1,0 +1,59 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: simplejson/simplejson
+- Local repo: /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_claude-sonnet-4.6_8fp7cc8_/repo  (read & edit files here)
+- Docker container: bugbash-420a9f0d  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Byte-encoded JSON with non-ASCII characters produces garbled output after upgrading
+
+I just upgraded simplejson in my project and noticed that some of my tests around JSON parsing of byte-encoded data are now failing. Specifically, when working with byte strings that contain non-ASCII content (like currency symbols, accented characters, etc.), the decoded results are wrong.
+
+For context, I have a data pipeline that receives JSON payloads as raw bytes over the wire and passes them through simplejson for parsing. After the upgrade, payloads containing characters outside basic ASCII are coming back garbled. For example, what used to correctly decode as the Euro sign (€) is now showing up as a series of wrong characters — like the library is double-encoding something or using the wrong character set to interpret the bytes.
+
+Here's roughly what I'm seeing:
+
+```python
+import simplejson as json
+
+# This byte sequence is the UTF-8 encoding of the Euro sign
+data = b'"\xe2\x82\xac"'
+result = json.loads(data)
+print(result)  # Expected: € but behavior seems inconsistent now
+```
+
+The strange thing is that directly passing byte literals like this still seems to work, but other parts of my pipeline that construct byte strings programmatically are affected. The resulting characters look like what you'd get if the raw byte values were being treated as individual characters instead of as part of a multi-byte sequence.
+
+I'm on Python 3.11, Ubuntu 22.04. I haven't changed anything else in my environment — just bumped the simplejson version. Could this be related to some change in how the library handles encoding internally? Or maybe something with the Python version compatibility layer? I know simplejson has had some Python 2/3 compat code, wondering if that's involved.
+
+The downstream impact is that our automated data processing is producing corrupt output for any records containing non-ASCII text, which is about 30% of our dataset. Pretty urgent for us.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-420a9f0d bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_claude-sonnet-4.6_8fp7cc8_/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-420a9f0d bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_claude-sonnet-4.6_8fp7cc8_/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_claude-sonnet-4.6_8fp7cc8_/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-420a9f0d bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_claude-sonnet-4.6_8fp7cc8_/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
