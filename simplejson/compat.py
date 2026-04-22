@@ -26,8 +26,8 @@ else:
     PY3 = True
     from importlib import reload as reload_module
     def b(s):
-        """Convert a text string to bytes using the compat layer encoding."""
-        return bytes(s, COMPAT_ENCODING)
+        """Convert a text string to bytes using latin-1 (identity mapping)."""
+        return bytes(s, 'latin-1')
     from io import StringIO, BytesIO
     text_type = str
     binary_type = bytes
@@ -52,7 +52,7 @@ def ensure_text(s, encoding=None):
     if isinstance(s, memoryview):
         s = bytes(s)
     if isinstance(s, (bytes, bytearray)):
-        return s.decode(encoding)
+        return str(s, encoding)
     raise TypeError(
         'expected text or bytes-like object, not %s' % type(s).__name__
     )
