@@ -1,0 +1,2683 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `0ab449f8-c513-4ec2-9620-d6565638ba01`  
+> - **Started:** 4/22/2026, 5:38:30 AM  
+> - **Duration:** 2m 48s  
+> - **Exported:** 4/22/2026, 5:41:18 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_119e9a81.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_119e9a81.txt.**
+
+/tmp/prompt_119e9a81.txt
+
+<details>
+<summary>60 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: simplejson/simplejson
+7. - Local repo: /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo  (read & edit files here)
+8. - Docker container: bugbash-a27c2cd8  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Byte-encoded JSON with non-ASCII characters produces garbled output after upgrading
+12. 
+13. I just upgraded simplejson in my project and noticed that some of my tests around JSON parsing of byte-encoded data are now failing. Specifically, when working with byte strings that contain non-ASCII content (like currency symbols, accented characters, etc.), the decoded results are wrong.
+14. 
+15. For context, I have a data pipeline that receives JSON payloads as raw bytes over the wire and passes them through simplejson for parsing. After the upgrade, payloads containing characters outside basic ASCII are coming back garbled. For example, what used to correctly decode as the Euro sign (€) is now showing up as a series of wrong characters — like the library is double-encoding something or using the wrong character set to interpret the bytes.
+16. 
+17. Here's roughly what I'm seeing:
+18. 
+19. ```python
+20. import simplejson as json
+21. 
+22. # This byte sequence is the UTF-8 encoding of the Euro sign
+23. data = b'"\xe2\x82\xac"'
+24. result = json.loads(data)
+25. print(result)  # Expected: € but behavior seems inconsistent now
+26. ```
+27. 
+28. The strange thing is that directly passing byte literals like this still seems to work, but other parts of my pipeline that construct byte strings programmatically are affected. The resulting characters look like what you'd get if the raw byte values were being treated as individual characters instead of as part of a multi-byte sequence.
+29. 
+30. I'm on Python 3.11, Ubuntu 22.04. I haven't changed anything else in my environment — just bumped the simplejson version. Could this be related to some change in how the library handles encoding internally? Or maybe something with the Python version compatibility layer? I know simplejson has had some Python 2/3 compat code, wondering if that's involved.
+31. 
+32. The downstream impact is that our automated data processing is producing corrupt output for any records containing non-ASCII text, which is about 30% of our dataset. Pretty urgent for us.
+33. 
+34. ## Setup (if needed)
+35. ```bash
+36. docker exec bugbash-a27c2cd8 bash -c "cd /repo && pip install -e ."
+37. ```
+38. 
+39. ## Testing
+40. Files are bind-mounted — edits in /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo are immediately visible
+41. in the container. No sync step is needed.
+42. ```bash
+43. docker exec bugbash-a27c2cd8 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs"
+44. ```
+45. 
+46. ## Workflow
+47. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo.
+48.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+49. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+50. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo.
+51. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+52.    docker exec bugbash-a27c2cd8 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs"
+53. 5. **Iterate** until all tests pass.
+54. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo && git diff` to output the final patch.
+55. 
+56. IMPORTANT:
+57. - Only modify files necessary to fix the bug.
+58. - Do NOT refactor or change unrelated code.
+59. - Ensure ALL existing tests still pass.
+60.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue details; next I’m tracing the byte-handling path in the library to pin down where UTF-8 bytes are being misinterpreted.
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "bytes|encoding|utf-8|utf8|surrogate|decode\\(",
+  "path": "/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (37.5 KB). Saved to: /tmp/copilot-tool-output-1776836324892-qqwr5k.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:5:# Standard encoding for text/binary conversions in the compat layer.
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:6:# Matches the default encoding used by simplejson for JSON documents.
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejso
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "bytes|encoding|utf-8|utf8|surrogate|decode\\(",
+  "path": "/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson",
+  "output_mode": "content",
+  "glob": "*.c",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>66 lines</summary>
+
+```
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:101:#define DEFAULT_ENCODING "utf-8"
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:236:    PyObject *encoding;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:256:    X(encoding)                       \
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:267:    {"encoding", Py_T_OBJECT_EX, offsetof(PyScannerObject, encoding), READONLY, "encoding"},
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:289:    PyObject *encoding;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:317:    X(encoding)                       \
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:334:    {"encoding", Py_T_OBJECT_EX, offsetof(PyEncoderObject, encoding), READONLY, "encoding"},
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:353:JSON_ParseEncoding(PyObject *encoding);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:377:               const char *encoding, int strict, Py_ssize_t *next_end_ptr);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:647:     *   - 8 bytes for the list slot
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:648:     *   - 56 bytes for the header of the unicode object
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:649:     * that is, 64 bytes.  100000 such objects waste more than 6MB
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:782:    in char *output. output must have at least 12 bytes unused to
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:783:    accommodate an escaped surrogate pair "\uXXXX\uXXXX" */
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:800:                    /* UTF-16 surrogate pair */
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1028:    else if (PyBytes_Check(key) && s->encoding != Py_None) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1029:        const char *encoding = PyUnicode_AsUTF8(s->encoding);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1030:        if (encoding == NULL)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1035:            encoding,
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1263:               const char *encoding, int strict, Py_ssize_t *next_end_ptr)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1267:    encoding is the encoding of pystr (must be an ASCII superset)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1324:                chunk = PyUnicode_FromEncodedObject(strchunk, encoding, NULL);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1416:                        /* not a low surrogate, rewind */
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1616:                        /* not a low surrogate, rewind */
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1808:                        /* not a low surrogate, rewind */
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1853:    "scanstring(basestring, end, encoding, strict=True) -> (str, end)\n"
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1872:    char *encoding = NULL;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1874:    if (!PyArg_ParseTuple(args, "On|zi:scanstring", &pystr, &end, &encoding, &strict)) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1877:    if (encoding == NULL) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1878:        encoding = DEFAULT_ENCODING;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1887:    /* Using a bytes input is unsupported for scanning in Python 3.
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:1891:                              encoding, strict, &next_end);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2282:                   PyString_AS_STRING(s->encoding), s->strict, (nextp))
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2342:JSON_ParseEncoding(PyObject *encoding)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2344:    if (encoding == Py_None)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2347:    if (PyUnicode_Check(encoding)) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2348:        if (PyUnicode_AsUTF8(encoding) == NULL) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2351:        Py_INCREF(encoding);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2352:        return encoding;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2355:    if (PyString_Check(encoding)) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2356:        Py_INCREF(encoding);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2357:        return encoding;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2359:    if (PyUnicode_Check(encoding))
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2360:        return PyUnicode_AsEncodedString(encoding, NULL, NULL);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2362:    PyErr_SetString(PyExc_TypeError, "encoding must be a string");
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2373:    PyObject *encoding;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2407:    encoding = PyObject_GetAttrString(ctx, "encoding");
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2408:    if (encoding == NULL)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2410:    s->encoding = JSON_ParseEncoding(encoding);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2411:    Py_XDECREF(encoding);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2412:    if (s->encoding == NULL)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2519:        "encoding",
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2530:    PyObject *int_as_string_bitcount, *item_sort_key, *encoding, *for_json;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2555:        "O"  /* encoding */
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2566:        &int_as_string_bitcount, &item_sort_key, &encoding, &for_json,
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2590:    if (encoding == Py_None) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2591:        /* Py3: encoding=None means "don't decode bytes keys/values".
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2594:         * tp_clear handle the slot uniformly. The bytes-path sentinel
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2598:        s->encoding = Py_None;
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2603:        s->encoding = JSON_ParseEncoding(encoding);
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2604:        if (s->encoding == NULL)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2926:    if (Py_EnterRecursiveCall(" while encoding a JSON object")) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:2991:    if (Py_EnterRecursiveCall(" while encoding a JSON object")) {
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:3021:    if ((PyBytes_Check(obj) && s->encoding != Py_None) ||
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:3053:        if (Py_EnterRecursiveCall(" while encoding a JSON object"))
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c:3059:        if (Py_EnterRecursiveCall(" while encoding a JSON object"))
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "bytes|encoding|utf-8|utf8|surrogate|decode\\(",
+  "path": "/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson",
+  "output_mode": "content",
+  "glob": "*.h",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups_scan.h:7: * the Py2 bytes (_str) and the universal unicode (_unicode) variants
+```
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py
+
+<details>
+<summary>59 lines</summary>
+
+```
+1. """Python 3 compatibility shims
+2. """
+3. import sys
+4. 
+5. # Standard encoding for text/binary conversions in the compat layer.
+6. # Matches the default encoding used by simplejson for JSON documents.
+7. COMPAT_ENCODING = 'utf-8'
+8. 
+9. if sys.version_info[0] < 3:
+10.     PY3 = False
+11.     def b(s):
+12.         return s
+13.     try:
+14.         from cStringIO import StringIO
+15.     except ImportError:
+16.         from StringIO import StringIO
+17.     BytesIO = StringIO
+18.     text_type = unicode
+19.     binary_type = str
+20.     binary_types = (str,)
+21.     string_types = (basestring,)
+22.     integer_types = (int, long)
+23.     unichr = unichr
+24.     reload_module = reload
+25. else:
+26.     PY3 = True
+27.     from importlib import reload as reload_module
+28.     def b(s):
+29.         """Convert a text string to bytes using the compat layer encoding."""
+30.         return bytes(s, COMPAT_ENCODING)
+31.     from io import StringIO, BytesIO
+32.     text_type = str
+33.     binary_type = bytes
+34.     binary_types = (bytes, bytearray, memoryview)
+35.     string_types = (str,)
+36.     integer_types = (int,)
+37.     unichr = chr
+38. 
+39. long_type = integer_types[-1]
+40. 
+41. 
+42. def ensure_text(s, encoding=None):
+43.     """Convert a bytes-like object to a text string.
+44. 
+45.     Accepts str (returned unchanged), bytes, bytearray, and memoryview.
+46.     Uses COMPAT_ENCODING (UTF-8) when no encoding is specified.
+47.     """
+48.     if encoding is None:
+49.         encoding = COMPAT_ENCODING
+50.     if isinstance(s, text_type):
+51.         return s
+52.     if isinstance(s, memoryview):
+53.         s = bytes(s)
+54.     if isinstance(s, (bytes, bytearray)):
+55.         return s.decode(encoding)
+56.     raise TypeError(
+57.         'expected text or bytes-like object, not %s' % type(s).__name__
+58.     )
+59.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Implementation of JSONDecoder
+2. """
+3. from __future__ import absolute_import
+4. import re
+5. import sys
+6. from .compat import PY3, unichr, binary_types, ensure_text
+7. from .scanner import make_scanner, JSONDecodeError
+8. 
+9. 
+10. def _import_c_scanstring():
+11.     try:
+12.         from ._speedups import scanstring
+13.         return scanstring
+14.     except ImportError:
+15.         return None
+16. c_scanstring = _import_c_scanstring()
+17. 
+18. # NOTE (3.1.0): JSONDecodeError may still be imported from this module for
+19. # compatibility, but it was never in the __all__
+20. __all__ = ['JSONDecoder']
+21. 
+22. FLAGS = re.VERBOSE | re.MULTILINE | re.DOTALL
+23. 
+24. def _floatconstants():
+25.     return float('nan'), float('inf'), float('-inf')
+26. 
+27. NaN, PosInf, NegInf = _floatconstants()
+28. 
+29. _CONSTANTS = {
+30.     '-Infinity': NegInf,
+31.     'Infinity': PosInf,
+32.     'NaN': NaN,
+33. }
+34. 
+35. STRINGCHUNK = re.compile(r'(.*?)(["\\\x00-\x1f])', FLAGS)
+36. BACKSLASH = {
+37.     '"': u'"', '\\': u'\\', '/': u'/',
+38.     'b': u'\b', 'f': u'\f', 'n': u'\n', 'r': u'\r', 't': u'\t',
+39. }
+40. 
+41. DEFAULT_ENCODING = "utf-8"
+42. 
+43. if hasattr(sys, 'get_int_max_str_digits'):
+44.     bounded_int = int
+45. else:
+46.     def bounded_int(s, INT_MAX_STR_DIGITS=4300):
+47.         """Backport of the integer string length conversion limitation
+48. 
+49.         https://docs.python.org/3/library/stdtypes.html#int-max-str-digits
+50.         """
+51.         if len(s) > INT_MAX_STR_DIGITS:
+52.             raise ValueError("Exceeds the limit (%s) for integer string conversion: value has %s digits" % (INT_MAX_STR_DIGITS, len(s)))
+53.         return int(s)
+54. 
+55. 
+56. def scan_four_digit_hex(s, end, _m=re.compile(r'^[0-9a-fA-F]{4}$').match):
+57.     """Scan a four digit hex number from s[end:end + 4]
+58.     """
+59.     msg = "Invalid \\uXXXX escape sequence"
+60.     esc = s[end:end + 4]
+61.     if not _m(esc):
+62.         raise JSONDecodeError(msg, s, end - 2)
+63.     try:
+64.         return int(esc, 16), end + 4
+65.     except ValueError:
+66.         raise JSONDecodeError(msg, s, end - 2)
+67. 
+68. def py_scanstring(s, end, encoding=None, strict=True,
+69.         _b=BACKSLASH, _m=STRINGCHUNK.match, _join=u''.join,
+70.         _PY3=PY3, _maxunicode=sys.maxunicode,
+71.         _scan_four_digit_hex=scan_four_digit_hex):
+72.     """Scan the string s for a JSON string. End is the index of the
+73.     character in s after the quote that started the JSON string.
+74.     Unescapes all valid JSON string escape sequences and raises ValueError
+75.     on attempt to decode an invalid string. If strict is False then literal
+76.     control characters are allowed in the string.
+77. 
+78.     Returns a tuple of the decoded string and the index of the character in s
+79.     after the end quote."""
+80.     if encoding is None:
+81.         encoding = DEFAULT_ENCODING
+82.     chunks = []
+83.     _append = chunks.append
+84.     begin = end - 1
+85.     while 1:
+86.         chunk = _m(s, end)
+87.         if chunk is None:
+88.             raise JSONDecodeError(
+89.                 "Unterminated string starting at", s, begin)
+90.         prev_end = end
+91.         end = chunk.end()
+92.         content, terminator = chunk.groups()
+93.         # Content is contains zero or more unescaped string characters
+94.         if content:
+95.             if not _PY3 and not isinstance(content, unicode):
+96.                 content = unicode(content, encoding)
+97.             _append(content)
+98.         # Terminator is the end of string, a literal control character,
+99.         # or a backslash denoting that an escape sequence follows
+100.         if terminator == '"':
+101.             break
+102.         elif terminator != '\\':
+103.             if strict:
+104.                 msg = "Invalid control character %r at"
+105.                 raise JSONDecodeError(msg, s, prev_end)
+106.             else:
+107.                 _append(terminator)
+108.                 continue
+109.         try:
+110.             esc = s[end]
+111.         except IndexError:
+112.             raise JSONDecodeError(
+113.                 "Unterminated string starting at", s, begin)
+114.         # If not a unicode escape sequence, must be in the lookup table
+115.         if esc != 'u':
+116.             try:
+117.                 char = _b[esc]
+118.             except KeyError:
+119.                 msg = "Invalid \\X escape sequence %r"
+120.                 raise JSONDecodeError(msg, s, end)
+121.             end += 1
+122.         else:
+123.             # Unicode escape sequence
+124.             uni, end = _scan_four_digit_hex(s, end + 1)
+125.             # Check for surrogate pair on UCS-4 systems
+126.             # Note that this will join high/low surrogate pairs
+127.             # but will also pass unpaired surrogates through
+128.             if (_maxunicode > 65535 and
+129.                 uni & 0xfc00 == 0xd800 and
+130.                 s[end:end + 2] == '\\u'):
+131.                 uni2, end2 = _scan_four_digit_hex(s, end + 2)
+132.                 if uni2 & 0xfc00 == 0xdc00:
+133.                     uni = 0x10000 + (((uni - 0xd800) << 10) |
+134.                                         (uni2 - 0xdc00))
+135.                     end = end2
+136.             char = unichr(uni)
+137.         # Append the unescaped character
+138.         _append(char)
+139.     return _join(chunks), end
+140. 
+141. 
+142. # Use speedup if available
+143. scanstring = c_scanstring or py_scanstring
+144. 
+145. WHITESPACE = re.compile(r'[ \t\n\r]*', FLAGS)
+146. WHITESPACE_STR = ' \t\n\r'
+147. 
+148. def JSONObject(state, encoding, strict, scan_once, object_hook,
+149.         object_pairs_hook, memo=None,
+150.         _w=WHITESPACE.match, _ws=WHITESPACE_STR):
+151.     (s, end) = state
+152.     # Backwards compatibility
+153.     if memo is None:
+154.         memo = {}
+155.     memo_get = memo.setdefault
+156.     pairs = []
+157.     # Use a slice to prevent IndexError from being raised, the following
+158.     # check will raise a more specific ValueError if the string is empty
+159.     nextchar = s[end:end + 1]
+160.     # Normally we expect nextchar == '"'
+161.     if nextchar != '"':
+162.         if nextchar in _ws:
+163.             end = _w(s, end).end()
+164.             nextchar = s[end:end + 1]
+165.         # Trivial empty object
+166.         if nextchar == '}':
+167.             if object_pairs_hook is not None:
+168.                 result = object_pairs_hook(pairs)
+169.                 return result, end + 1
+170.             pairs = {}
+171.             if object_hook is not None:
+172.                 pairs = object_hook(pairs)
+173.             return pairs, end + 1
+174.         elif nextchar != '"':
+175.             raise JSONDecodeError(
+176.                 "Expecting property name enclosed in double quotes or '}'",
+177.                 s, end)
+178.     end += 1
+179.     while True:
+180.         key, end = scanstring(s, end, encoding, strict)
+181.         key = memo_get(key, key)
+182. 
+183.         # To skip some function call overhead we optimize the fast paths where
+184.         # the JSON key separator is ": " or just ":".
+185.         if s[end:end + 1] != ':':
+186.             end = _w(s, end).end()
+187.             if s[end:end + 1] != ':':
+188.                 raise JSONDecodeError("Expecting ':' delimiter", s, end)
+189. 
+190.         end += 1
+191. 
+192.         try:
+193.             if s[end] in _ws:
+194.                 end += 1
+195.                 if s[end] in _ws:
+196.                     end = _w(s, end + 1).end()
+197.         except IndexError:
+198.             pass
+199. 
+200.         value, end = scan_once(s, end)
+201.         pairs.append((key, value))
+202. 
+203.         try:
+204.             nextchar = s[end]
+205.             if nextchar in _ws:
+206.                 end = _w(s, end + 1).end()
+207.                 nextchar = s[end]
+208.         except IndexError:
+209.             nextchar = ''
+210.         end += 1
+211. 
+212.         if nextchar == '}':
+213.             break
+214.         elif nextchar != ',':
+215.             raise JSONDecodeError("Expecting ',' delimiter or '}'", s, end - 1)
+216. 
+217.         try:
+218.             nextchar = s[end]
+219.             if nextchar in _ws:
+220.                 end += 1
+221.                 nextchar = s[end]
+222.                 if nextchar in _ws:
+223.                     end = _w(s, end + 1).end()
+224.                     nextchar = s[end]
+225.         except IndexError:
+226.             nextchar = ''
+227. 
+228.         end += 1
+229.         if nextchar != '"':
+230.             if nextchar == '}':
+231.                 raise JSONDecodeError(
+232.                     "Illegal trailing comma before end of object",
+233.                     s, end - 1)
+234.             raise JSONDecodeError(
+235.                 "Expecting property name enclosed in double quotes",
+236.                 s, end - 1)
+237. 
+238.     if object_pairs_hook is not None:
+239.         result = object_pairs_hook(pairs)
+240.         return result, end
+241.     pairs = dict(pairs)
+242.     if object_hook is not None:
+243.         pairs = object_hook(pairs)
+244.     return pairs, end
+245. 
+246. def JSONArray(state, scan_once, array_hook=None,
+247.               _w=WHITESPACE.match, _ws=WHITESPACE_STR):
+248.     (s, end) = state
+249.     values = []
+250.     nextchar = s[end:end + 1]
+251.     if nextchar in _ws:
+252.         end = _w(s, end + 1).end()
+253.         nextchar = s[end:end + 1]
+254.     # Look-ahead for trivial empty array
+255.     if nextchar == ']':
+256.         if array_hook is not None:
+257.             values = array_hook(values)
+258.         return values, end + 1
+259.     elif nextchar == '':
+260.         raise JSONDecodeError("Expecting value or ']'", s, end)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/__init__.py.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/__init__.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. r"""JSON (JavaScript Object Notation) <http://json.org> is a subset of
+2. JavaScript syntax (ECMA-262 3rd edition) used as a lightweight data
+3. interchange format.
+4. 
+5. :mod:`simplejson` exposes an API familiar to users of the standard library
+6. :mod:`marshal` and :mod:`pickle` modules. It is the externally maintained
+7. version of the :mod:`json` library contained in Python 2.6+, supporting
+8. Python 2.7 and Python 3.8+, and has significant performance advantages,
+9. even without using the optional C extension for speedups.
+10. 
+11. Encoding basic Python object hierarchies::
+12. 
+13.     >>> import simplejson as json
+14.     >>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])
+15.     '["foo", {"bar": ["baz", null, 1.0, 2]}]'
+16.     >>> print(json.dumps("\"foo\bar"))
+17.     "\"foo\bar"
+18.     >>> print(json.dumps(u'\u1234'))
+19.     "\u1234"
+20.     >>> print(json.dumps('\\'))
+21.     "\\"
+22.     >>> print(json.dumps({"c": 0, "b": 0, "a": 0}, sort_keys=True))
+23.     {"a": 0, "b": 0, "c": 0}
+24.     >>> from simplejson.compat import StringIO
+25.     >>> io = StringIO()
+26.     >>> json.dump(['streaming API'], io)
+27.     >>> io.getvalue()
+28.     '["streaming API"]'
+29. 
+30. Compact encoding::
+31. 
+32.     >>> import simplejson as json
+33.     >>> obj = [1,2,3,{'4': 5, '6': 7}]
+34.     >>> json.dumps(obj, separators=(',',':'), sort_keys=True)
+35.     '[1,2,3,{"4":5,"6":7}]'
+36. 
+37. Pretty printing::
+38. 
+39.     >>> import simplejson as json
+40.     >>> print(json.dumps({'4': 5, '6': 7}, sort_keys=True, indent='    '))
+41.     {
+42.         "4": 5,
+43.         "6": 7
+44.     }
+45. 
+46. Decoding JSON::
+47. 
+48.     >>> import simplejson as json
+49.     >>> obj = [u'foo', {u'bar': [u'baz', None, 1.0, 2]}]
+50.     >>> json.loads('["foo", {"bar":["baz", null, 1.0, 2]}]') == obj
+51.     True
+52.     >>> json.loads('"\\"foo\\bar"') == u'"foo\x08ar'
+53.     True
+54.     >>> from simplejson.compat import StringIO
+55.     >>> io = StringIO('["streaming API"]')
+56.     >>> json.load(io)[0] == 'streaming API'
+57.     True
+58. 
+59. Specializing JSON object decoding::
+60. 
+61.     >>> import simplejson as json
+62.     >>> def as_complex(dct):
+63.     ...     if '__complex__' in dct:
+64.     ...         return complex(dct['real'], dct['imag'])
+65.     ...     return dct
+66.     ...
+67.     >>> json.loads('{"__complex__": true, "real": 1, "imag": 2}',
+68.     ...     object_hook=as_complex)
+69.     (1+2j)
+70.     >>> from decimal import Decimal
+71.     >>> json.loads('1.1', parse_float=Decimal) == Decimal('1.1')
+72.     True
+73. 
+74. Specializing JSON object encoding::
+75. 
+76.     >>> import simplejson as json
+77.     >>> def encode_complex(obj):
+78.     ...     if isinstance(obj, complex):
+79.     ...         return [obj.real, obj.imag]
+80.     ...     raise TypeError('Object of type %s is not JSON serializable' %
+81.     ...                     obj.__class__.__name__)
+82.     ...
+83.     >>> json.dumps(2 + 1j, default=encode_complex)
+84.     '[2.0, 1.0]'
+85.     >>> json.JSONEncoder(default=encode_complex).encode(2 + 1j)
+86.     '[2.0, 1.0]'
+87.     >>> ''.join(json.JSONEncoder(default=encode_complex).iterencode(2 + 1j))
+88.     '[2.0, 1.0]'
+89. 
+90. Using simplejson.tool from the shell to validate and pretty-print::
+91. 
+92.     $ echo '{"json":"obj"}' | python -m simplejson.tool
+93.     {
+94.         "json": "obj"
+95.     }
+96.     $ echo '{ 1.2:3.4}' | python -m simplejson.tool
+97.     Expecting property name: line 1 column 3 (char 2)
+98. 
+99. Parsing multiple documents serialized as JSON lines (newline-delimited JSON)::
+100. 
+101.     >>> import simplejson as json
+102.     >>> def loads_lines(docs):
+103.     ...     for doc in docs.splitlines():
+104.     ...         yield json.loads(doc)
+105.     ...
+106.     >>> sum(doc["count"] for doc in loads_lines('{"count":1}\n{"count":2}\n{"count":3}\n'))
+107.     6
+108. 
+109. Serializing multiple objects to JSON lines (newline-delimited JSON)::
+110. 
+111.     >>> import simplejson as json
+112.     >>> def dumps_lines(objs):
+113.     ...     for obj in objs:
+114.     ...         yield json.dumps(obj, separators=(',',':')) + '\n'
+115.     ...
+116.     >>> ''.join(dumps_lines([{'count': 1}, {'count': 2}, {'count': 3}]))
+117.     '{"count":1}\n{"count":2}\n{"count":3}\n'
+118. 
+119. """
+120. from __future__ import absolute_import
+121. __version__ = '4.0.1'
+122. __all__ = [
+123.     'dump', 'dumps', 'load', 'loads',
+124.     'JSONDecoder', 'JSONDecodeError', 'JSONEncoder',
+125.     'OrderedDict', 'simple_first', 'RawJSON'
+126. ]
+127. 
+128. __author__ = 'Bob Ippolito <bob@redivi.com>'
+129. 
+130. from decimal import Decimal
+131. 
+132. from .errors import JSONDecodeError
+133. from .raw_json import RawJSON
+134. from .decoder import JSONDecoder
+135. from .encoder import JSONEncoder, JSONEncoderForHTML
+136. 
+137. def _import_OrderedDict():
+138.     import collections
+139.     try:
+140.         return collections.OrderedDict
+141.     except AttributeError:
+142.         from . import ordered_dict
+143.         return ordered_dict.OrderedDict
+144. OrderedDict = _import_OrderedDict()
+145. 
+146. def _import_c_make_encoder():
+147.     try:
+148.         from ._speedups import make_encoder
+149.         return make_encoder
+150.     except ImportError:
+151.         return None
+152. 
+153. _default_encoder = JSONEncoder()
+154. 
+155. def dump(obj, fp, skipkeys=False, ensure_ascii=True, check_circular=True,
+156.          allow_nan=False, cls=None, indent=None, separators=None,
+157.          encoding='utf-8', default=None, use_decimal=True,
+158.          namedtuple_as_object=True, tuple_as_array=True,
+159.          bigint_as_string=False, sort_keys=False, item_sort_key=None,
+160.          for_json=False, ignore_nan=False, int_as_string_bitcount=None,
+161.          iterable_as_array=False, **kw):
+162.     """Serialize ``obj`` as a JSON formatted stream to ``fp`` (a
+163.     ``.write()``-supporting file-like object).
+164. 
+165.     If *skipkeys* is true then ``dict`` keys that are not basic types
+166.     (``str``, ``int``, ``long``, ``float``, ``bool``, ``None``)
+167.     will be skipped instead of raising a ``TypeError``.
+168. 
+169.     If *ensure_ascii* is false (default: ``True``), then the output may
+170.     contain non-ASCII characters, so long as they do not need to be escaped
+171.     by JSON. When it is true, all non-ASCII characters are escaped.
+172. 
+173.     If *allow_nan* is true (default: ``False``), then out of range ``float``
+174.     values (``nan``, ``inf``, ``-inf``) will be serialized to
+175.     their JavaScript equivalents (``NaN``, ``Infinity``, ``-Infinity``)
+176.     instead of raising a ValueError. See
+177.     *ignore_nan* for ECMA-262 compliant behavior.
+178. 
+179.     If *indent* is a string, then JSON array elements and object members
+180.     will be pretty-printed with a newline followed by that string repeated
+181.     for each level of nesting. ``None`` (the default) selects the most compact
+182.     representation without any newlines.
+183. 
+184.     If specified, *separators* should be an
+185.     ``(item_separator, key_separator)`` tuple.  The default is ``(', ', ': ')``
+186.     if *indent* is ``None`` and ``(',', ': ')`` otherwise.  To get the most
+187.     compact JSON representation, you should specify ``(',', ':')`` to eliminate
+188.     whitespace.
+189. 
+190.     *encoding* is the character encoding for str instances, default is UTF-8.
+191. 
+192.     *default(obj)* is a function that should return a serializable version
+193.     of obj or raise ``TypeError``. The default simply raises ``TypeError``.
+194. 
+195.     If *use_decimal* is true (default: ``True``) then decimal.Decimal
+196.     will be natively serialized to JSON with full precision.
+197. 
+198.     If *namedtuple_as_object* is true (default: ``True``),
+199.     :class:`tuple` subclasses with ``_asdict()`` methods will be encoded
+200.     as JSON objects.
+201. 
+202.     If *tuple_as_array* is true (default: ``True``),
+203.     :class:`tuple` (and subclasses) will be encoded as JSON arrays.
+204. 
+205.     If *iterable_as_array* is true (default: ``False``),
+206.     any object not in the above table that implements ``__iter__()``
+207.     will be encoded as a JSON array.
+208. 
+209.     If *bigint_as_string* is true (default: ``False``), ints 2**53 and higher
+210.     or lower than -2**53 will be encoded as strings. This is to avoid the
+211.     rounding that happens in Javascript otherwise. Note that this is still a
+212.     lossy operation that will not round-trip correctly and should be used
+213.     sparingly.
+214. 
+215.     If *int_as_string_bitcount* is a positive number (n), then int of size
+216.     greater than or equal to 2**n or lower than or equal to -2**n will be
+217.     encoded as strings.
+218. 
+219.     If specified, *item_sort_key* is a callable used to sort the items in
+220.     each dictionary. This is useful if you want to sort items other than
+221.     in alphabetical order by key. This option takes precedence over
+222.     *sort_keys*.
+223. 
+224.     If *sort_keys* is true (default: ``False``), the output of dictionaries
+225.     will be sorted by item.
+226. 
+227.     If *for_json* is true (default: ``False``), objects with a ``for_json()``
+228.     method will use the return value of that method for encoding as JSON
+229.     instead of the object.
+230. 
+231.     If *ignore_nan* is true (default: ``False``), then out of range
+232.     :class:`float` values (``nan``, ``inf``, ``-inf``) will be serialized as
+233.     ``null`` in compliance with the ECMA-262 specification. If true, this will
+234.     override *allow_nan*.
+235. 
+236.     To use a custom ``JSONEncoder`` subclass (e.g. one that overrides the
+237.     ``.default()`` method to serialize additional types), specify it with
+238.     the ``cls`` kwarg. NOTE: You should use *default* or *for_json* instead
+239.     of subclassing whenever possible.
+240. 
+241.     """
+242.     # cached encoder
+243.     if (not skipkeys and ensure_ascii and
+244.         check_circular and not allow_nan and
+245.         cls is None and indent is None and separators is None and
+246.         encoding == 'utf-8' and default is None and use_decimal
+247.         and namedtuple_as_object and tuple_as_array and not iterable_as_array
+248.         and not bigint_as_string and not sort_keys
+249.         and not item_sort_key and not for_json
+250.         and not ignore_nan and int_as_string_bitcount is None
+251.         and not kw
+252.     ):
+253.         iterable = _default_encoder.iterencode(obj)
+254.     else:
+255.         if cls is None:
+256.             cls = JSONEncoder
+257.         iterable = cls(skipkeys=skipkeys, ensure_ascii=ensure_ascii,
+258.             check_circular=check_circular, allow_nan=allow_nan, indent=indent,
+259.             separators=separators, encoding=encoding,
+260.             default=default, use_decimal=use_decimal,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c (lines 2338-2425)
+
+<details>
+<summary>88 lines</summary>
+
+```
+2338.     return _build_rval_index_tuple(rval, next_idx);
+2339. }
+2340. 
+2341. static PyObject *
+2342. JSON_ParseEncoding(PyObject *encoding)
+2343. {
+2344.     if (encoding == Py_None)
+2345.         return JSON_InternFromString(DEFAULT_ENCODING);
+2346. #if PY_MAJOR_VERSION >= 3
+2347.     if (PyUnicode_Check(encoding)) {
+2348.         if (PyUnicode_AsUTF8(encoding) == NULL) {
+2349.             return NULL;
+2350.         }
+2351.         Py_INCREF(encoding);
+2352.         return encoding;
+2353.     }
+2354. #else /* PY_MAJOR_VERSION >= 3 */
+2355.     if (PyString_Check(encoding)) {
+2356.         Py_INCREF(encoding);
+2357.         return encoding;
+2358.     }
+2359.     if (PyUnicode_Check(encoding))
+2360.         return PyUnicode_AsEncodedString(encoding, NULL, NULL);
+2361. #endif /* PY_MAJOR_VERSION >= 3 */
+2362.     PyErr_SetString(PyExc_TypeError, "encoding must be a string");
+2363.     return NULL;
+2364. }
+2365. 
+2366. static PyObject *
+2367. scanner_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
+2368. {
+2369.     /* Initialize Scanner object */
+2370.     PyObject *ctx;
+2371.     static char *kwlist[] = {"context", NULL};
+2372.     PyScannerObject *s;
+2373.     PyObject *encoding;
+2374. 
+2375.     if (!PyArg_ParseTupleAndKeywords(args, kwds, "O:make_scanner", kwlist, &ctx))
+2376.         return NULL;
+2377. 
+2378.     s = (PyScannerObject *)type->tp_alloc(type, 0);
+2379.     if (s == NULL)
+2380.         return NULL;
+2381. 
+2382. #if PY_VERSION_HEX >= 0x030D0000
+2383.     s->module_ref = PyType_GetModuleByDef(type, &moduledef);
+2384.     if (s->module_ref == NULL)
+2385.         goto bail;
+2386. #else
+2387.     s->module_ref = _speedups_module;  /* borrowed */
+2388. #endif
+2389.     Py_INCREF(s->module_ref);
+2390. 
+2391.     if (s->memo == NULL) {
+2392.         s->memo = PyDict_New();
+2393.         if (s->memo == NULL)
+2394.             goto bail;
+2395.     }
+2396. 
+2397.     /* Load required attributes from the Python-side JSONDecoder context.
+2398.      * Each getattr failure is a hard error; goto bail lets scanner_dealloc
+2399.      * release whatever we managed to set on s. */
+2400. #define LOAD_ATTR(field, name)                              \
+2401.     do {                                                    \
+2402.         s->field = PyObject_GetAttrString(ctx, name);       \
+2403.         if (s->field == NULL)                               \
+2404.             goto bail;                                      \
+2405.     } while (0)
+2406. 
+2407.     encoding = PyObject_GetAttrString(ctx, "encoding");
+2408.     if (encoding == NULL)
+2409.         goto bail;
+2410.     s->encoding = JSON_ParseEncoding(encoding);
+2411.     Py_XDECREF(encoding);
+2412.     if (s->encoding == NULL)
+2413.         goto bail;
+2414. 
+2415.     LOAD_ATTR(strict_bool, "strict");
+2416.     s->strict = PyObject_IsTrue(s->strict_bool);
+2417.     if (s->strict < 0)
+2418.         goto bail;
+2419.     LOAD_ATTR(object_hook, "object_hook");
+2420.     LOAD_ATTR(pairs_hook, "object_pairs_hook");
+2421.     LOAD_ATTR(array_hook, "array_hook");
+2422.     LOAD_ATTR(parse_float, "parse_float");
+2423.     LOAD_ATTR(parse_int, "parse_int");
+2424.     LOAD_ATTR(parse_constant, "parse_constant");
+2425.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c (lines 2585-2610)
+
+<details>
+<summary>26 lines</summary>
+
+```
+2585.     Py_INCREF(defaultfn);
+2586.     s->defaultfn = defaultfn;
+2587.     Py_INCREF(encoder);
+2588.     s->encoder = encoder;
+2589. #if PY_MAJOR_VERSION >= 3
+2590.     if (encoding == Py_None) {
+2591.         /* Py3: encoding=None means "don't decode bytes keys/values".
+2592.          * Store Py_None rather than NULL so Py_T_OBJECT_EX exposes the
+2593.          * attribute as None (not AttributeError) and so tp_traverse /
+2594.          * tp_clear handle the slot uniformly. The bytes-path sentinel
+2595.          * checks in encoder_stringify_key and encoder_listencode_obj
+2596.          * compare against Py_None. */
+2597.         Py_INCREF(Py_None);
+2598.         s->encoding = Py_None;
+2599.     }
+2600.     else
+2601. #endif /* PY_MAJOR_VERSION >= 3 */
+2602.     {
+2603.         s->encoding = JSON_ParseEncoding(encoding);
+2604.         if (s->encoding == NULL)
+2605.             goto bail;
+2606.     }
+2607.     Py_INCREF(indent);
+2608.     s->indent = indent;
+2609.     Py_INCREF(key_separator);
+2610.     s->key_separator = key_separator;
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/_speedups.c (lines 1868-1900)
+
+<details>
+<summary>33 lines</summary>
+
+```
+1868.     PyObject *pystr;
+1869.     PyObject *rval;
+1870.     Py_ssize_t end;
+1871.     Py_ssize_t next_end = -1;
+1872.     char *encoding = NULL;
+1873.     int strict = 1;
+1874.     if (!PyArg_ParseTuple(args, "On|zi:scanstring", &pystr, &end, &encoding, &strict)) {
+1875.         return NULL;
+1876.     }
+1877.     if (encoding == NULL) {
+1878.         encoding = DEFAULT_ENCODING;
+1879.     }
+1880.     if (PyUnicode_Check(pystr)) {
+1881.         if (PyUnicode_READY(pystr))
+1882.             return NULL;
+1883.         rval = scanstring_unicode(get_speedups_state(self), pystr, end,
+1884.                                   strict, &next_end);
+1885.     }
+1886. #if PY_MAJOR_VERSION < 3
+1887.     /* Using a bytes input is unsupported for scanning in Python 3.
+1888.        It is coerced to str in the decoder before it gets here. */
+1889.     else if (PyString_Check(pystr)) {
+1890.         rval = scanstring_str(get_speedups_state(self), pystr, end,
+1891.                               encoding, strict, &next_end);
+1892.     }
+1893. #endif
+1894.     else {
+1895.         PyErr_Format(PyExc_TypeError,
+1896.                      "first argument must be a string, not %.80s",
+1897.                      Py_TYPE(pystr)->tp_name);
+1898.         return NULL;
+1899.     }
+1900.     return _build_rval_index_tuple(rval, next_end);
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### 💬 Copilot
+
+The compat layer sticks out: it now accepts `bytearray`/`memoryview`, so I’m checking whether the decoder normalizes those inputs before the C scanner sees them.
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "ensure_text\\(|binary_types|memoryview|bytearray|loads\\(|decode\\(",
+  "path": "/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (38.1 KB). Saved to: /tmp/copilot-tool-output-1776836339189-9x9m7o.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:20:    binary_types = (str,)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:34:    binary_types = (bytes, bytearray, memoryview)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:42:def ensure_text(s, encoding=None):
+/tmp/bugbas
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py (lines 260-460)
+
+<details>
+<summary>172 lines</summary>
+
+```
+260.         raise JSONDecodeError("Expecting value or ']'", s, end)
+261.     _append = values.append
+262.     while True:
+263.         value, end = scan_once(s, end)
+264.         _append(value)
+265.         nextchar = s[end:end + 1]
+266.         if nextchar in _ws:
+267.             end = _w(s, end + 1).end()
+268.             nextchar = s[end:end + 1]
+269.         end += 1
+270.         if nextchar == ']':
+271.             break
+272.         elif nextchar != ',':
+273.             raise JSONDecodeError("Expecting ',' delimiter or ']'", s, end - 1)
+274. 
+275.         try:
+276.             if s[end] in _ws:
+277.                 end += 1
+278.                 if s[end] in _ws:
+279.                     end = _w(s, end + 1).end()
+280.         except IndexError:
+281.             pass
+282. 
+283.         if s[end:end + 1] == ']':
+284.             raise JSONDecodeError(
+285.                 "Illegal trailing comma before end of array",
+286.                 s, end - 1)
+287. 
+288.     if array_hook is not None:
+289.         values = array_hook(values)
+290.     return values, end
+291. 
+292. class JSONDecoder(object):
+293.     """Simple JSON <http://json.org> decoder
+294. 
+295.     Performs the following translations in decoding by default:
+296. 
+297.     +---------------+-------------------+
+298.     | JSON          | Python            |
+299.     +===============+===================+
+300.     | object        | dict              |
+301.     +---------------+-------------------+
+302.     | array         | list              |
+303.     +---------------+-------------------+
+304.     | string        | str, unicode      |
+305.     +---------------+-------------------+
+306.     | number (int)  | int, long         |
+307.     +---------------+-------------------+
+308.     | number (real) | float             |
+309.     +---------------+-------------------+
+310.     | true          | True              |
+311.     +---------------+-------------------+
+312.     | false         | False             |
+313.     +---------------+-------------------+
+314.     | null          | None              |
+315.     +---------------+-------------------+
+316. 
+317.     When allow_nan=True, it also understands
+318.     ``NaN``, ``Infinity``, and ``-Infinity`` as
+319.     their corresponding ``float`` values, which is outside the JSON spec.
+320. 
+321.     """
+322. 
+323.     def __init__(self, encoding=None, object_hook=None, parse_float=None,
+324.             parse_int=None, parse_constant=None, strict=True,
+325.             object_pairs_hook=None, allow_nan=False,
+326.             array_hook=None):
+327.         """
+328.         *encoding* determines the encoding used to interpret any
+329.         :class:`str` objects decoded by this instance (``'utf-8'`` by
+330.         default).  It has no effect when decoding :class:`unicode` objects.
+331. 
+332.         Note that currently only encodings that are a superset of ASCII work,
+333.         strings of other encodings should be passed in as :class:`unicode`.
+334. 
+335.         *object_hook*, if specified, will be called with the result of every
+336.         JSON object decoded and its return value will be used in place of the
+337.         given :class:`dict`.  This can be used to provide custom
+338.         deserializations (e.g. to support JSON-RPC class hinting).
+339. 
+340.         *object_pairs_hook* is an optional function that will be called with
+341.         the result of any object literal decode with an ordered list of pairs.
+342.         The return value of *object_pairs_hook* will be used instead of the
+343.         :class:`dict`.  This feature can be used to implement custom decoders
+344.         that rely on the order that the key and value pairs are decoded (for
+345.         example, :func:`collections.OrderedDict` will remember the order of
+346.         insertion). If *object_hook* is also defined, the *object_pairs_hook*
+347.         takes priority.
+348. 
+349.         *parse_float*, if specified, will be called with the string of every
+350.         JSON float to be decoded.  By default, this is equivalent to
+351.         ``float(num_str)``. This can be used to use another datatype or parser
+352.         for JSON floats (e.g. :class:`decimal.Decimal`).
+353. 
+354.         *parse_int*, if specified, will be called with the string of every
+355.         JSON int to be decoded.  By default, this is equivalent to
+356.         ``int(num_str)``.  This can be used to use another datatype or parser
+357.         for JSON integers (e.g. :class:`float`).
+358. 
+359.         *allow_nan*, if True (default false), will allow the parser to
+360.         accept the non-standard floats ``NaN``, ``Infinity``, and ``-Infinity``.
+361. 
+362.         *parse_constant*, if specified, will be
+363.         called with one of the following strings: ``'-Infinity'``,
+364.         ``'Infinity'``, ``'NaN'``. It is not recommended to use this feature,
+365.         as it is rare to parse non-compliant JSON containing these values.
+366. 
+367.         *strict* controls the parser's behavior when it encounters an
+368.         invalid control character in a string. The default setting of
+369.         ``True`` means that unescaped control characters are parse errors, if
+370.         ``False`` then control characters will be allowed in strings.
+371. 
+372.         """
+373.         if encoding is None:
+374.             encoding = DEFAULT_ENCODING
+375.         self.encoding = encoding
+376.         self.object_hook = object_hook
+377.         self.object_pairs_hook = object_pairs_hook
+378.         self.parse_float = parse_float or float
+379.         self.parse_int = parse_int or bounded_int
+380.         self.parse_constant = parse_constant or (allow_nan and _CONSTANTS.__getitem__ or None)
+381.         self.strict = strict
+382.         self.array_hook = array_hook
+383.         self.parse_object = JSONObject
+384.         self.parse_array = JSONArray
+385.         self.parse_string = scanstring
+386.         self.memo = {}
+387.         self.scan_once = make_scanner(self)
+388. 
+389.     def decode(self, s, _w=WHITESPACE.match, _PY3=PY3):
+390.         """Return the Python representation of ``s`` (a ``str`` or ``unicode``
+391.         instance containing a JSON document)
+392. 
+393.         """
+394.         if _PY3 and isinstance(s, binary_types):
+395.             s = ensure_text(s, self.encoding)
+396.         obj, end = self.raw_decode(s)
+397.         end = _w(s, end).end()
+398.         if end != len(s):
+399.             raise JSONDecodeError("Extra data", s, end, len(s))
+400.         return obj
+401. 
+402.     def raw_decode(self, s, idx=0, _w=WHITESPACE.match, _PY3=PY3):
+403.         """Decode a JSON document from ``s`` (a ``str`` or ``unicode``
+404.         beginning with a JSON document) and return a 2-tuple of the Python
+405.         representation and the index in ``s`` where the document ended.
+406.         Optionally, ``idx`` can be used to specify an offset in ``s`` where
+407.         the JSON document begins.
+408. 
+409.         This can be used to decode a JSON document from a string that may
+410.         have extraneous data at the end.
+411. 
+412.         """
+413.         if idx < 0:
+414.             # Ensure that raw_decode bails on negative indexes, the regex
+415.             # would otherwise mask this behavior. #98
+416.             raise JSONDecodeError('Expecting value', s, idx)
+417.         if _PY3 and not isinstance(s, str):
+418.             if isinstance(s, binary_types):
+419.                 s = ensure_text(s, self.encoding)
+420.             else:
+421.                 raise TypeError("Input string must be text, not %s"
+422.                                 % type(s).__name__)
+423.         # strip UTF-8 bom
+424.         if len(s) > idx:
+425.             ord0 = ord(s[idx])
+426.             if ord0 == 0xfeff:
+427.                 idx += 1
+428.             elif ord0 == 0xef and s[idx:idx + 3] == '\xef\xbb\xbf':
+429.                 idx += 3
+430.         return self.scan_once(s, idx=_w(s, idx).end())
+431.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/scanner.py.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/scanner.py (lines 1-260)
+
+<details>
+<summary>88 lines</summary>
+
+```
+1. """JSON token scanner
+2. """
+3. import re
+4. from .errors import JSONDecodeError
+5. 
+6. def _import_c_make_scanner():
+7.     try:
+8.         from ._speedups import make_scanner
+9.         return make_scanner
+10.     except ImportError:
+11.         return None
+12. c_make_scanner = _import_c_make_scanner()
+13. 
+14. __all__ = ['make_scanner', 'JSONDecodeError']
+15. 
+16. NUMBER_RE = re.compile(
+17.     r'(-?(?:0|[1-9][0-9]*))(\.[0-9]+)?([eE][-+]?[0-9]+)?',
+18.     (re.VERBOSE | re.MULTILINE | re.DOTALL))
+19. 
+20. 
+21. def py_make_scanner(context):
+22.     parse_object = context.parse_object
+23.     parse_array = context.parse_array
+24.     parse_string = context.parse_string
+25.     match_number = NUMBER_RE.match
+26.     encoding = context.encoding
+27.     strict = context.strict
+28.     parse_float = context.parse_float
+29.     parse_int = context.parse_int
+30.     parse_constant = context.parse_constant
+31.     object_hook = context.object_hook
+32.     object_pairs_hook = context.object_pairs_hook
+33.     array_hook = context.array_hook
+34.     memo = context.memo
+35. 
+36.     def _scan_once(string, idx):
+37.         errmsg = 'Expecting value'
+38.         try:
+39.             nextchar = string[idx]
+40.         except IndexError:
+41.             raise JSONDecodeError(errmsg, string, idx)
+42. 
+43.         if nextchar == '"':
+44.             return parse_string(string, idx + 1, encoding, strict)
+45.         elif nextchar == '{':
+46.             return parse_object((string, idx + 1), encoding, strict,
+47.                 _scan_once, object_hook, object_pairs_hook, memo)
+48.         elif nextchar == '[':
+49.             return parse_array((string, idx + 1), _scan_once, array_hook)
+50.         elif nextchar == 'n' and string[idx:idx + 4] == 'null':
+51.             return None, idx + 4
+52.         elif nextchar == 't' and string[idx:idx + 4] == 'true':
+53.             return True, idx + 4
+54.         elif nextchar == 'f' and string[idx:idx + 5] == 'false':
+55.             return False, idx + 5
+56. 
+57.         m = match_number(string, idx)
+58.         if m is not None:
+59.             integer, frac, exp = m.groups()
+60.             if frac or exp:
+61.                 res = parse_float(integer + (frac or '') + (exp or ''))
+62.             else:
+63.                 res = parse_int(integer)
+64.             return res, m.end()
+65.         elif parse_constant and nextchar == 'N' and string[idx:idx + 3] == 'NaN':
+66.             return parse_constant('NaN'), idx + 3
+67.         elif parse_constant and nextchar == 'I' and string[idx:idx + 8] == 'Infinity':
+68.             return parse_constant('Infinity'), idx + 8
+69.         elif parse_constant and nextchar == '-' and string[idx:idx + 9] == '-Infinity':
+70.             return parse_constant('-Infinity'), idx + 9
+71.         else:
+72.             raise JSONDecodeError(errmsg, string, idx)
+73. 
+74.     def scan_once(string, idx):
+75.         if idx < 0:
+76.             # Ensure the same behavior as the C speedup, otherwise
+77.             # this would work for *some* negative string indices due
+78.             # to the behavior of __getitem__ for strings. #98
+79.             raise JSONDecodeError('Expecting value', string, idx)
+80.         try:
+81.             return _scan_once(string, idx)
+82.         finally:
+83.             memo.clear()
+84. 
+85.     return scan_once
+86. 
+87. make_scanner = c_make_scanner or py_make_scanner
+88.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/__init__.py.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/__init__.py (lines 260-460)
+
+<details>
+<summary>201 lines</summary>
+
+```
+260.             default=default, use_decimal=use_decimal,
+261.             namedtuple_as_object=namedtuple_as_object,
+262.             tuple_as_array=tuple_as_array,
+263.             iterable_as_array=iterable_as_array,
+264.             bigint_as_string=bigint_as_string,
+265.             sort_keys=sort_keys,
+266.             item_sort_key=item_sort_key,
+267.             for_json=for_json,
+268.             ignore_nan=ignore_nan,
+269.             int_as_string_bitcount=int_as_string_bitcount,
+270.             **kw).iterencode(obj)
+271.     # could accelerate with writelines in some versions of Python, at
+272.     # a debuggability cost
+273.     for chunk in iterable:
+274.         fp.write(chunk)
+275. 
+276. 
+277. def dumps(obj, skipkeys=False, ensure_ascii=True, check_circular=True,
+278.           allow_nan=False, cls=None, indent=None, separators=None,
+279.           encoding='utf-8', default=None, use_decimal=True,
+280.           namedtuple_as_object=True, tuple_as_array=True,
+281.           bigint_as_string=False, sort_keys=False, item_sort_key=None,
+282.           for_json=False, ignore_nan=False, int_as_string_bitcount=None,
+283.           iterable_as_array=False, **kw):
+284.     """Serialize ``obj`` to a JSON formatted ``str``.
+285. 
+286.     If ``skipkeys`` is true then ``dict`` keys that are not basic types
+287.     (``str``, ``int``, ``long``, ``float``, ``bool``, ``None``)
+288.     will be skipped instead of raising a ``TypeError``.
+289. 
+290.     If *ensure_ascii* is false (default: ``True``), then the output may
+291.     contain non-ASCII characters, so long as they do not need to be escaped
+292.     by JSON. When it is true, all non-ASCII characters are escaped.
+293. 
+294.     If ``check_circular`` is false, then the circular reference check
+295.     for container types will be skipped and a circular reference will
+296.     result in an ``OverflowError`` (or worse).
+297. 
+298.     If *allow_nan* is true (default: ``False``), then out of range ``float``
+299.     values (``nan``, ``inf``, ``-inf``) will be serialized to
+300.     their JavaScript equivalents (``NaN``, ``Infinity``, ``-Infinity``)
+301.     instead of raising a ValueError. See
+302.     *ignore_nan* for ECMA-262 compliant behavior.
+303. 
+304.     If ``indent`` is a string, then JSON array elements and object members
+305.     will be pretty-printed with a newline followed by that string repeated
+306.     for each level of nesting. ``None`` (the default) selects the most compact
+307.     representation without any newlines. For backwards compatibility with
+308.     versions of simplejson earlier than 2.1.0, an integer is also accepted
+309.     and is converted to a string with that many spaces.
+310. 
+311.     If specified, ``separators`` should be an
+312.     ``(item_separator, key_separator)`` tuple.  The default is ``(', ', ': ')``
+313.     if *indent* is ``None`` and ``(',', ': ')`` otherwise.  To get the most
+314.     compact JSON representation, you should specify ``(',', ':')`` to eliminate
+315.     whitespace.
+316. 
+317.     ``encoding`` is the character encoding for bytes instances, default is
+318.     UTF-8.
+319. 
+320.     ``default(obj)`` is a function that should return a serializable version
+321.     of obj or raise TypeError. The default simply raises TypeError.
+322. 
+323.     If *use_decimal* is true (default: ``True``) then decimal.Decimal
+324.     will be natively serialized to JSON with full precision.
+325. 
+326.     If *namedtuple_as_object* is true (default: ``True``),
+327.     :class:`tuple` subclasses with ``_asdict()`` methods will be encoded
+328.     as JSON objects.
+329. 
+330.     If *tuple_as_array* is true (default: ``True``),
+331.     :class:`tuple` (and subclasses) will be encoded as JSON arrays.
+332. 
+333.     If *iterable_as_array* is true (default: ``False``),
+334.     any object not in the above table that implements ``__iter__()``
+335.     will be encoded as a JSON array.
+336. 
+337.     If *bigint_as_string* is true (not the default), ints 2**53 and higher
+338.     or lower than -2**53 will be encoded as strings. This is to avoid the
+339.     rounding that happens in Javascript otherwise.
+340. 
+341.     If *int_as_string_bitcount* is a positive number (n), then int of size
+342.     greater than or equal to 2**n or lower than or equal to -2**n will be
+343.     encoded as strings.
+344. 
+345.     If specified, *item_sort_key* is a callable used to sort the items in
+346.     each dictionary. This is useful if you want to sort items other than
+347.     in alphabetical order by key. This option takes precedence over
+348.     *sort_keys*.
+349. 
+350.     If *sort_keys* is true (default: ``False``), the output of dictionaries
+351.     will be sorted by item.
+352. 
+353.     If *for_json* is true (default: ``False``), objects with a ``for_json()``
+354.     method will use the return value of that method for encoding as JSON
+355.     instead of the object.
+356. 
+357.     If *ignore_nan* is true (default: ``False``), then out of range
+358.     :class:`float` values (``nan``, ``inf``, ``-inf``) will be serialized as
+359.     ``null`` in compliance with the ECMA-262 specification. If true, this will
+360.     override *allow_nan*.
+361. 
+362.     To use a custom ``JSONEncoder`` subclass (e.g. one that overrides the
+363.     ``.default()`` method to serialize additional types), specify it with
+364.     the ``cls`` kwarg. NOTE: You should use *default* instead of subclassing
+365.     whenever possible.
+366. 
+367.     """
+368.     # cached encoder
+369.     if (not skipkeys and ensure_ascii and
+370.         check_circular and not allow_nan and
+371.         cls is None and indent is None and separators is None and
+372.         encoding == 'utf-8' and default is None and use_decimal
+373.         and namedtuple_as_object and tuple_as_array and not iterable_as_array
+374.         and not bigint_as_string and not sort_keys
+375.         and not item_sort_key and not for_json
+376.         and not ignore_nan and int_as_string_bitcount is None
+377.         and not kw
+378.     ):
+379.         return _default_encoder.encode(obj)
+380.     if cls is None:
+381.         cls = JSONEncoder
+382.     return cls(
+383.         skipkeys=skipkeys, ensure_ascii=ensure_ascii,
+384.         check_circular=check_circular, allow_nan=allow_nan, indent=indent,
+385.         separators=separators, encoding=encoding, default=default,
+386.         use_decimal=use_decimal,
+387.         namedtuple_as_object=namedtuple_as_object,
+388.         tuple_as_array=tuple_as_array,
+389.         iterable_as_array=iterable_as_array,
+390.         bigint_as_string=bigint_as_string,
+391.         sort_keys=sort_keys,
+392.         item_sort_key=item_sort_key,
+393.         for_json=for_json,
+394.         ignore_nan=ignore_nan,
+395.         int_as_string_bitcount=int_as_string_bitcount,
+396.         **kw).encode(obj)
+397. 
+398. 
+399. _default_decoder = JSONDecoder()
+400. 
+401. 
+402. def load(fp, encoding=None, cls=None, object_hook=None, parse_float=None,
+403.         parse_int=None, parse_constant=None, object_pairs_hook=None,
+404.         use_decimal=False, allow_nan=False, array_hook=None, **kw):
+405.     """Deserialize ``fp`` (a ``.read()``-supporting file-like object containing
+406.     a JSON document as `str` or `bytes`) to a Python object.
+407. 
+408.     *encoding* determines the encoding used to interpret any
+409.     `bytes` objects decoded by this instance (``'utf-8'`` by
+410.     default). It has no effect when decoding `str` objects.
+411. 
+412.     *object_hook*, if specified, will be called with the result of every
+413.     JSON object decoded and its return value will be used in place of the
+414.     given :class:`dict`.  This can be used to provide custom
+415.     deserializations (e.g. to support JSON-RPC class hinting).
+416. 
+417.     *object_pairs_hook* is an optional function that will be called with
+418.     the result of any object literal decode with an ordered list of pairs.
+419.     The return value of *object_pairs_hook* will be used instead of the
+420.     :class:`dict`.  This feature can be used to implement custom decoders
+421.     that rely on the order that the key and value pairs are decoded (for
+422.     example, :func:`collections.OrderedDict` will remember the order of
+423.     insertion). If *object_hook* is also defined, the *object_pairs_hook*
+424.     takes priority.
+425. 
+426.     *parse_float*, if specified, will be called with the string of every
+427.     JSON float to be decoded. By default, this is equivalent to
+428.     ``float(num_str)``. This can be used to use another datatype or parser
+429.     for JSON floats (e.g. :class:`decimal.Decimal`).
+430. 
+431.     *parse_int*, if specified, will be called with the string of every
+432.     JSON int to be decoded. By default, this is equivalent to
+433.     ``int(num_str)``.  This can be used to use another datatype or parser
+434.     for JSON integers (e.g. :class:`float`).
+435. 
+436.     *allow_nan*, if True (default false), will allow the parser to
+437.     accept the non-standard floats ``NaN``, ``Infinity``, and ``-Infinity``
+438.     and enable the use of the deprecated *parse_constant*.
+439. 
+440.     If *use_decimal* is true (default: ``False``) then it implies
+441.     parse_float=decimal.Decimal for parity with ``dump``.
+442. 
+443.     *parse_constant*, if specified, will be
+444.     called with one of the following strings: ``'-Infinity'``,
+445.     ``'Infinity'``, ``'NaN'``. It is not recommended to use this feature,
+446.     as it is rare to parse non-compliant JSON containing these values.
+447. 
+448.     To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+449.     kwarg. NOTE: You should use *object_hook* or *object_pairs_hook* instead
+450.     of subclassing whenever possible.
+451. 
+452.     """
+453.     return loads(fp.read(),
+454.         encoding=encoding, cls=cls, object_hook=object_hook,
+455.         parse_float=parse_float, parse_int=parse_int,
+456.         parse_constant=parse_constant, object_pairs_hook=object_pairs_hook,
+457.         use_decimal=use_decimal, allow_nan=allow_nan,
+458.         array_hook=array_hook, **kw)
+459. 
+460.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/__init__.py.**
+
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/__init__.py (lines 460-620)
+
+<details>
+<summary>112 lines</summary>
+
+```
+460. 
+461. def loads(s, encoding=None, cls=None, object_hook=None, parse_float=None,
+462.         parse_int=None, parse_constant=None, object_pairs_hook=None,
+463.         use_decimal=False, allow_nan=False, array_hook=None, **kw):
+464.     """Deserialize ``s`` (a ``str`` or ``unicode`` instance containing a JSON
+465.     document) to a Python object.
+466. 
+467.     *encoding* determines the encoding used to interpret any
+468.     :class:`bytes` objects decoded by this instance (``'utf-8'`` by
+469.     default). It has no effect when decoding :class:`unicode` objects.
+470. 
+471.     *object_hook*, if specified, will be called with the result of every
+472.     JSON object decoded and its return value will be used in place of the
+473.     given :class:`dict`.  This can be used to provide custom
+474.     deserializations (e.g. to support JSON-RPC class hinting).
+475. 
+476.     *object_pairs_hook* is an optional function that will be called with
+477.     the result of any object literal decode with an ordered list of pairs.
+478.     The return value of *object_pairs_hook* will be used instead of the
+479.     :class:`dict`.  This feature can be used to implement custom decoders
+480.     that rely on the order that the key and value pairs are decoded (for
+481.     example, :func:`collections.OrderedDict` will remember the order of
+482.     insertion). If *object_hook* is also defined, the *object_pairs_hook*
+483.     takes priority.
+484. 
+485.     *parse_float*, if specified, will be called with the string of every
+486.     JSON float to be decoded.  By default, this is equivalent to
+487.     ``float(num_str)``. This can be used to use another datatype or parser
+488.     for JSON floats (e.g. :class:`decimal.Decimal`).
+489. 
+490.     *parse_int*, if specified, will be called with the string of every
+491.     JSON int to be decoded.  By default, this is equivalent to
+492.     ``int(num_str)``.  This can be used to use another datatype or parser
+493.     for JSON integers (e.g. :class:`float`).
+494. 
+495.     *allow_nan*, if True (default false), will allow the parser to
+496.     accept the non-standard floats ``NaN``, ``Infinity``, and ``-Infinity``
+497.     and enable the use of the deprecated *parse_constant*.
+498. 
+499.     If *use_decimal* is true (default: ``False``) then it implies
+500.     parse_float=decimal.Decimal for parity with ``dump``.
+501. 
+502.     *parse_constant*, if specified, will be
+503.     called with one of the following strings: ``'-Infinity'``,
+504.     ``'Infinity'``, ``'NaN'``. It is not recommended to use this feature,
+505.     as it is rare to parse non-compliant JSON containing these values.
+506. 
+507.     To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+508.     kwarg. NOTE: You should use *object_hook* or *object_pairs_hook* instead
+509.     of subclassing whenever possible.
+510. 
+511.     """
+512.     if (cls is None and encoding is None and object_hook is None and
+513.             parse_int is None and parse_float is None and
+514.             parse_constant is None and object_pairs_hook is None
+515.             and array_hook is None
+516.             and not use_decimal and not allow_nan and not kw):
+517.         return _default_decoder.decode(s)
+518.     if cls is None:
+519.         cls = JSONDecoder
+520.     if object_hook is not None:
+521.         kw['object_hook'] = object_hook
+522.     if object_pairs_hook is not None:
+523.         kw['object_pairs_hook'] = object_pairs_hook
+524.     if array_hook is not None:
+525.         kw['array_hook'] = array_hook
+526.     if parse_float is not None:
+527.         kw['parse_float'] = parse_float
+528.     if parse_int is not None:
+529.         kw['parse_int'] = parse_int
+530.     if parse_constant is not None:
+531.         kw['parse_constant'] = parse_constant
+532.     if use_decimal:
+533.         if parse_float is not None:
+534.             raise TypeError("use_decimal=True implies parse_float=Decimal")
+535.         kw['parse_float'] = Decimal
+536.     if allow_nan:
+537.         kw['allow_nan'] = True
+538.     return cls(encoding=encoding, **kw).decode(s)
+539. 
+540. 
+541. def _toggle_speedups(enabled):
+542.     from . import decoder as dec
+543.     from . import encoder as enc
+544.     from . import scanner as scan
+545.     c_make_encoder = _import_c_make_encoder()
+546.     if enabled:
+547.         dec.scanstring = dec.c_scanstring or dec.py_scanstring
+548.         enc.c_make_encoder = c_make_encoder
+549.         enc.encode_basestring_ascii = (enc.c_encode_basestring_ascii or
+550.             enc.py_encode_basestring_ascii)
+551.         enc.encode_basestring = (enc.c_encode_basestring or
+552.             enc.py_encode_basestring)
+553.         scan.make_scanner = scan.c_make_scanner or scan.py_make_scanner
+554.     else:
+555.         dec.scanstring = dec.py_scanstring
+556.         enc.c_make_encoder = None
+557.         enc.encode_basestring_ascii = enc.py_encode_basestring_ascii
+558.         enc.encode_basestring = enc.py_encode_basestring
+559.         scan.make_scanner = scan.py_make_scanner
+560.     dec.make_scanner = scan.make_scanner
+561.     global _default_decoder
+562.     _default_decoder = JSONDecoder()
+563.     global _default_encoder
+564.     _default_encoder = JSONEncoder()
+565. 
+566. def simple_first(kv):
+567.     """Helper function to pass to item_sort_key to sort simple
+568.     elements to the top, then container elements.
+569.     """
+570.     return (isinstance(kv[1], (list, dict, tuple)), kv[0])
+571.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "ensure_text\\(|binary_types|encoding is None|loads\\(",
+  "path": "/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 120
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (31.3 KB). Saved to: /tmp/copilot-tool-output-1776836348205-uz3hi0.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py:6:from .compat import PY3, unichr, binary_types, ensure_text
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py:80:    if encoding is None:
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py:373:        if encoding is None:
+/tmp/b
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it to the Python 3 decoder entrypoints, where bytes-like inputs are normalized before parsing. I’m reproducing the bad cases directly to see which concrete input types are corrupted.
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `bash`
+
+**Reproduce bytes decode cases**
+
+$ docker exec bugbash-a27c2cd8 bash -lc 'cd /repo && python3 - <<"PY"
+import simplejson as json
+samples = [
+    ("bytes-literal", b'"\xe2\x82\xac"'),
+    ("bytes-join", b"".join([b'"', "€".encode("utf-8"), b'"'])),
+    ("bytearray", bytearray(b"".join([b'"', "€".encode("utf-8"), b'"']))),
+    ("memoryview", memoryview(b"".join([b'"', "€".encode("utf-8"), b'"']))),
+]
+for name, data in samples:
+    try:
+        value = json.loads(data)
+        print(name, type(data).__name__, repr(value))
+    except Exception as exc:
+        print(name, type(data).__name__, type(exc).__name__, exc)
+PY'
+
+```
+File "<stdin>", line 3
+    ("bytes-literal", b\xe2\x82\xac),
+                        ^
+SyntaxError: unexpected character after line continuation character
+<exited with exit code 1>
+```
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `bash`
+
+**Reproduce bytes decode cases**
+
+$ docker exec bugbash-a27c2cd8 bash -lc 'cd /repo && python3 - <<'"'"'PY'"'"'
+import simplejson as json
+payload = b'"' + '€'.encode('utf-8') + b'"'
+samples = [
+    ('bytes-literal', b'"\xe2\x82\xac"'),
+    ('bytes-join', payload),
+    ('bytearray', bytearray(payload)),
+    ('memoryview', memoryview(payload)),
+]
+for name, data in samples:
+    try:
+        value = json.loads(data)
+        print(name, type(data).__name__, repr(value))
+    except Exception as exc:
+        print(name, type(data).__name__, type(exc).__name__, exc)
+PY'
+
+```
+File "<stdin>", line 2
+    payload = b' + '€'.encode('utf-8') + b'
+                    ^
+SyntaxError: invalid character '€' (U+20AC)
+<exited with exit code 1>
+```
+
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### ✅ `bash`
+
+**Reproduce bytes decode cases**
+
+$ docker exec bugbash-a27c2cd8 bash -lc "cd /repo && python3 - <<'PY'
+import simplejson as json
+payload = b'\"' + '\u20ac'.encode('utf-8').decode('unicode_escape').encode('utf-8') + b'\"'
+samples = [
+    ('bytes-literal', b'\"\xe2\x82\xac\"'),
+    ('bytes-join', payload),
+    ('bytearray', bytearray(payload)),
+    ('memoryview', memoryview(payload)),
+]
+for name, data in samples:
+    try:
+        value = json.loads(data)
+        print(name, type(data).__name__, repr(value))
+    except Exception as exc:
+        print(name, type(data).__name__, type(exc).__name__, exc)
+PY"
+
+```
+bytes-literal bytes '€'
+bytes-join bytes 'â\x82¬'
+bytearray bytearray 'â\x82¬'
+memoryview memoryview 'â\x82¬'
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `bash`
+
+**Reproduce proper bytes cases**
+
+$ docker exec bugbash-a27c2cd8 bash -lc "cd /repo && python3 - <<'PY'
+import simplejson as json
+payload = b'\"' + bytes([0xe2, 0x82, 0xac]) + b'\"'
+samples = [
+    ('bytes-literal', b'\"\xe2\x82\xac\"'),
+    ('bytes-join', payload),
+    ('bytearray', bytearray(payload)),
+    ('memoryview', memoryview(payload)),
+]
+for name, data in samples:
+    try:
+        value = json.loads(data)
+        print(name, type(data).__name__, data, repr(value))
+    except Exception as exc:
+        print(name, type(data).__name__, type(exc).__name__, exc)
+PY"
+
+```
+bytes-literal bytes b'"\xe2\x82\xac"' '€'
+bytes-join bytes b'"\xe2\x82\xac"' '€'
+bytearray bytearray bytearray(b'"\xe2\x82\xac"') '€'
+memoryview memoryview <memory at 0x745650459300> '€'
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "COMPAT_ENCODING|ensure_text\\(|def b\\(",
+  "path": "/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```diff
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/case_metadata.json:217:  "patch": "diff --git a/simplejson/compat.py b/simplejson/compat.py\nindex 39fe368..9277067 100644\n--- a/simplejson/compat.py\n+++ b/simplejson/compat.py\n@@ -2,6 +2,10 @@\n \"\"\"\n import sys\n \n+# Standard encoding for text/binary conversions in the compat layer.\n+# Matches the default encoding used by simplejson for JSON documents.\n+COMPAT_ENCODING = 'utf-8'\n+\n if sys.version_info[0] < 3:\n     PY3 = False\n     def b(s):\n@@ -13,6 +17,7 @@ if sys.version_info[0] < 3:\n     BytesIO = StringIO\n     text_type = unicode\n     binary_type = str\n+    binary_types = (str,)\n     string_types = (basestring,)\n     integer_types = (int, long)\n     unichr = unichr\n@@ -21,12 +26,33 @@ else:\n     PY3 = True\n     from importlib import reload as reload_module\n     def b(s):\n-        return bytes(s, 'latin1')\n+        \"\"\"Convert a text string to bytes using the compat layer encoding.\"\"\"\n+        return bytes(s, COMPAT_ENCODING)\n     from io import StringIO, BytesIO\n     text_type = str\n     binary_type = bytes\n+    binary_types = (bytes, bytearray, memoryview)\n     string_types = (str,)\n     integer_types = (int,)\n     unichr = chr\n \n long_type = integer_types[-1]\n+\n+\n+def ensure_text(s, encoding=None):\n+    \"\"\"Convert a bytes-like object to a text string.\n+\n+    Accepts str (returned unchanged), bytes, bytearray, and memoryview.\n+    Uses COMPAT_ENCODING (UTF-8) when no encoding is specified.\n+    \"\"\"\n+    if encoding is None:\n+        encoding = COMPAT_ENCODING\n+    if isinstance(s, text_type):\n+        return s\n+    if isinstance(s, memoryview):\n+        s = bytes(s)\n+    if isinstance(s, (bytes, bytearray)):\n+        return s.decode(encoding)\n+    raise TypeError(\n+        'expected text or bytes-like object, not %s' % type(s).__name__\n+    )\ndiff --git a/simplejson/decoder.py b/simplejson/decoder.py\nindex 35ca7ef..949b5dc 100644\n--- a/simplejson/decoder.py\n+++ b/simplejson/decoder.py\n@@ -3,7 +3,7 @@\n from __future__ import absolute_import\n import re\n import sys\n-from .compat import PY3, unichr\n+from .compat import PY3, unichr, binary_types, ensure_text\n from .scanner import make_scanner, JSONDecodeError\n \n \n@@ -391,8 +391,8 @@ class JSONDecoder(object):\n         instance containing a JSON document)\n \n         \"\"\"\n-        if _PY3 and isinstance(s, bytes):\n-            s = str(s, self.encoding)\n+        if _PY3 and isinstance(s, binary_types):\n+            s = ensure_text(s, self.encoding)\n         obj, end = self.raw_decode(s)\n         end = _w(s, end).end()\n         if end != len(s):\n@@ -415,7 +415,11 @@ class JSONDecoder(object):\n             # would otherwise mask this behavior. #98\n             raise JSONDecodeError('Expecting value', s, idx)\n         if _PY3 and not isinstance(s, str):\n-            raise TypeError(\"Input string must be text, not bytes\")\n+            if isinstance(s, binary_types):\n+                s = ensure_text(s, self.encoding)\n+            else:\n+                raise TypeError(\"Input string must be text, not %s\"\n+                                % type(s).__name__)\n         # strip UTF-8 bom\n         if len(s) > idx:\n             ord0 = ord(s[idx])\ndiff --git a/simplejson/encoder.py b/simplejson/encoder.py\nindex d56dda1..d974f65 100644\n--- a/simplejson/encoder.py\n+++ b/simplejson/encoder.py\n@@ -6,7 +6,7 @@ from operator import itemgetter\n # Do not import Decimal directly to avoid reload issues\n import decimal\n import sys\n-from .compat import binary_type, text_type, string_types, integer_types, PY3\n+from .compat import binary_type, binary_types, text_type, string_types, integer_types, PY3\n \n # PEP 678 add_note() is available on Python 3.11+\n _HAS_ADD_NOTE = sys.version_info >= (3, 11)\n@@ -55,7 +55,9 @@ def py_encode_basestring(s, _PY3=PY3, _q=u'\"'):\n \n     \"\"\"\n     if _PY3:\n-        if isinstance(s, bytes):\n+        if isinstance(s, (bytes, bytearray, memoryview)):\n+            if not isinstance(s, bytes):\n+                s = bytes(s)\n             s = str(s, 'utf-8')\n         elif type(s) is not str:\n             # convert an str subclass instance to exact str\n@@ -82,7 +84,9 @@ def py_encode_basestring_ascii(s, _PY3=PY3):\n \n     \"\"\"\n     if _PY3:\n-        if isinstance(s, bytes):\n+        if isinstance(s, (bytes, bytearray, memoryview)):\n+            if not isinstance(s, bytes):\n+                s = bytes(s)\n             s = str(s, 'utf-8')\n         elif type(s) is not str:\n             # convert an str subclass instance to exact str\n@@ -298,7 +302,11 @@ class JSONEncoder(object):\n \n         \"\"\"\n         # This is for extremely simple cases and benchmarks.\n-        if isinstance(o, binary_type):\n+        if isinstance(o, binary_types):\n+            if isinstance(o, memoryview):\n+                o = bytes(o)\n+            elif isinstance(o, bytearray):\n+                o = bytes(o)\n             _encoding = self.encoding\n             if (_encoding is not None and not (_encoding == 'utf-8')):\n                 o = text_type(o, _encoding)\n@@ -338,7 +346,9 @@ class JSONEncoder(object):\n             _encoder = encode_basestring\n         if self.encoding != 'utf-8' and self.encoding is not None:\n             def _encoder(o, _orig_encoder=_encoder, _encoding=self.encoding):\n-                if isinstance(o, binary_type):\n+                if isinstance(o, binary_types):\n+                    if not isinstance(o, bytes):\n+                        o = bytes(o)\n                     o = text_type(o, _encoding)\n                 return _orig_encoder(o)\n \n",
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:7:COMPAT_ENCODING = 'utf-8'
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:11:    def b(s):
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:28:    def b(s):
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:30:        return bytes(s, COMPAT_ENCODING)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:42:def ensure_text(s, encoding=None):
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:46:    Uses COMPAT_ENCODING (UTF-8) when no encoding is specified.
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py:49:        encoding = COMPAT_ENCODING
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py:395:            s = ensure_text(s, self.encoding)
+/tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/decoder.py:419:                s = ensure_text(s, self.encoding)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### ✅ `bash`
+
+**Check local changes in relevant files**
+
+$ cd /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo && git --no-pager diff -- simplejson/compat.py simplejson/decoder.py simplejson/_speedups.c
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### 💬 Copilot
+
+I found the likely regression: the compat helper that turns text into bytes was switched from a one-byte-preserving conversion to UTF-8, which would garble programmatically assembled “raw JSON bytes” containing non-ASCII code points. I’m confirming that against the existing targeted suite before patching.
+
+---
+
+<sub>⏱️ 1m 26s</sub>
+
+### ✅ `bash`
+
+**Run targeted baseline pytest**
+
+$ cd /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo && docker run --rm -v "$(pwd):/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs
+
+```
+docker: invalid reference format
+
+Run 'docker run --help' for more information
+<exited with exit code 125>
+```
+
+
+---
+
+<sub>⏱️ 1m 30s</sub>
+
+### ✅ `bash`
+
+**Inspect docker environment**
+
+$ cd /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo && printf 'DEPS_IMAGE=%s\n' "$DEPS_IMAGE" && docker ps --format '{{.Names}} {{.Image}}'
+
+<details>
+<summary>6 lines</summary>
+
+```
+DEPS_IMAGE=
+bugbash-420a9f0d bugbash-deps-simplejson__simplejson:latest
+bugbash-0c49c842 bugbash-deps-simplejson__simplejson:latest
+bugbash-a27c2cd8 bugbash-deps-simplejson__simplejson:latest
+bugbash-a717b910 bugbash-deps-simplejson__simplejson:latest
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 36s</sub>
+
+### ✅ `bash`
+
+**Run targeted baseline pytest in container**
+
+$ docker exec bugbash-a27c2cd8 bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs'
+
+<details>
+<summary>23 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+simplejson/tests/test_decode.py::TestDecode::test_bytes_decode FAILED
+
+=================================== FAILURES ===================================
+_________________________ TestDecode.test_bytes_decode _________________________
+
+self = <simplejson.tests.test_decode.TestDecode testMethod=test_bytes_decode>
+
+    def test_bytes_decode(self):
+        cls = json.decoder.JSONDecoder
+        data = b('"\xe2\x82\xac"')
+>       self.assertEqual(cls().decode(data), u'\u20ac')
+E       AssertionError: 'â\x82¬' != '€'
+E       - â¬
+E       + €
+
+simplejson/tests/test_decode.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_decode.py::TestDecode::test_bytes_decode - Asser...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.06s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 43s</sub>
+
+### 💬 Copilot
+
+The failure is real and matches the report: `b()` is producing UTF-8 bytes instead of preserving byte values one-for-one. I’m tightening that helper back to the byte-preserving behavior and leaving the actual JSON decode path on UTF-8.
+
+---
+
+<sub>⏱️ 1m 43s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py\n@@\n-# Standard encoding for text/binary conversions in the compat layer.\n-# Matches the default encoding used by simplejson for JSON documents.\n-COMPAT_ENCODING = 'utf-8'\n+# Standard encoding for decoding JSON bytes into text in the compat layer.\n+COMPAT_ENCODING = 'utf-8'\n@@\n else:\n     PY3 = True\n     from importlib import reload as reload_module\n     def b(s):\n-        \"\"\"Convert a text string to bytes using the compat layer encoding.\"\"\"\n-        return bytes(s, COMPAT_ENCODING)\n+        \"\"\"Convert a text string to bytes without changing byte values.\"\"\"\n+        return bytes(s, 'latin1')\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py
+```
+
+
+---
+
+<sub>⏱️ 1m 49s</sub>
+
+### ✅ `bash`
+
+**Run targeted pytest after fix**
+
+$ docker exec bugbash-a27c2cd8 bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs'
+
+<details>
+<summary>63 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+simplejson/tests/test_decode.py::TestDecode::test_bytes_decode FAILED
+
+=================================== FAILURES ===================================
+_________________________ TestDecode.test_bytes_decode _________________________
+
+self = <simplejson.tests.test_decode.TestDecode testMethod=test_bytes_decode>
+
+    def test_bytes_decode(self):
+        cls = json.decoder.JSONDecoder
+        data = b('"\xe2\x82\xac"')
+        self.assertEqual(cls().decode(data), u'\u20ac')
+        self.assertEqual(cls(encoding='latin1').decode(data), u'\xe2\x82\xac')
+        self.assertEqual(cls(encoding=None).decode(data), u'\u20ac')
+    
+        data = MisbehavingBytesSubtype(b('"\xe2\x82\xac"'))
+>       self.assertEqual(cls().decode(data), u'\u20ac')
+                         ^^^^^^^^^^^^^^^^^^
+
+simplejson/tests/test_decode.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simplejson/decoder.py:396: in decode
+    obj, end = self.raw_decode(s)
+               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simplejson.decoder.JSONDecoder object at 0x7e12581d9b10>
+s = 'bad decode', idx = 0
+_w = <built-in method match of re.Pattern object at 0x7e12585c8ba0>, _PY3 = True
+
+    def raw_decode(self, s, idx=0, _w=WHITESPACE.match, _PY3=PY3):
+        """Decode a JSON document from ``s`` (a ``str`` or ``unicode``
+        beginning with a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+        Optionally, ``idx`` can be used to specify an offset in ``s`` where
+        the JSON document begins.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        if idx < 0:
+            # Ensure that raw_decode bails on negative indexes, the regex
+            # would otherwise mask this behavior. #98
+            raise JSONDecodeError('Expecting value', s, idx)
+        if _PY3 and not isinstance(s, str):
+            if isinstance(s, binary_types):
+                s = ensure_text(s, self.encoding)
+            else:
+                raise TypeError("Input string must be text, not %s"
+                                % type(s).__name__)
+        # strip UTF-8 bom
+        if len(s) > idx:
+            ord0 = ord(s[idx])
+            if ord0 == 0xfeff:
+                idx += 1
+            elif ord0 == 0xef and s[idx:idx + 3] == '\xef\xbb\xbf':
+                idx += 3
+>       return self.scan_once(s, idx=_w(s, idx).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       simplejson.errors.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+simplejson/decoder.py:430: JSONDecodeError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_decode.py::TestDecode::test_bytes_decode - simpl...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.05s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### 💬 Copilot
+
+One more regression surfaced in the same normalization helper: it trusts `decode()` on `bytes` subclasses, so a misbehaving subtype can corrupt input before parsing. I’m forcing non-exact bytes-like inputs through a plain `bytes` object first.
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py\n@@\n def ensure_text(s, encoding=None):\n@@\n     if encoding is None:\n         encoding = COMPAT_ENCODING\n     if isinstance(s, text_type):\n         return s\n-    if isinstance(s, memoryview):\n+    if isinstance(s, memoryview):\n         s = bytes(s)\n-    if isinstance(s, (bytes, bytearray)):\n+    elif not isinstance(s, bytes) and isinstance(s, (bytearray, binary_type)):\n+        s = bytes(s)\n+    if isinstance(s, bytes):\n         return s.decode(encoding)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py
+```
+
+
+---
+
+<sub>⏱️ 2m 5s</sub>
+
+### ✅ `bash`
+
+**Re-run targeted pytest after compat fix**
+
+$ docker exec bugbash-a27c2cd8 bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs'
+
+<details>
+<summary>63 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+simplejson/tests/test_decode.py::TestDecode::test_bytes_decode FAILED
+
+=================================== FAILURES ===================================
+_________________________ TestDecode.test_bytes_decode _________________________
+
+self = <simplejson.tests.test_decode.TestDecode testMethod=test_bytes_decode>
+
+    def test_bytes_decode(self):
+        cls = json.decoder.JSONDecoder
+        data = b('"\xe2\x82\xac"')
+        self.assertEqual(cls().decode(data), u'\u20ac')
+        self.assertEqual(cls(encoding='latin1').decode(data), u'\xe2\x82\xac')
+        self.assertEqual(cls(encoding=None).decode(data), u'\u20ac')
+    
+        data = MisbehavingBytesSubtype(b('"\xe2\x82\xac"'))
+>       self.assertEqual(cls().decode(data), u'\u20ac')
+                         ^^^^^^^^^^^^^^^^^^
+
+simplejson/tests/test_decode.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simplejson/decoder.py:396: in decode
+    obj, end = self.raw_decode(s)
+               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simplejson.decoder.JSONDecoder object at 0x76eb437c5c10>
+s = 'bad decode', idx = 0
+_w = <built-in method match of re.Pattern object at 0x76eb43bd4ba0>, _PY3 = True
+
+    def raw_decode(self, s, idx=0, _w=WHITESPACE.match, _PY3=PY3):
+        """Decode a JSON document from ``s`` (a ``str`` or ``unicode``
+        beginning with a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+        Optionally, ``idx`` can be used to specify an offset in ``s`` where
+        the JSON document begins.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        if idx < 0:
+            # Ensure that raw_decode bails on negative indexes, the regex
+            # would otherwise mask this behavior. #98
+            raise JSONDecodeError('Expecting value', s, idx)
+        if _PY3 and not isinstance(s, str):
+            if isinstance(s, binary_types):
+                s = ensure_text(s, self.encoding)
+            else:
+                raise TypeError("Input string must be text, not %s"
+                                % type(s).__name__)
+        # strip UTF-8 bom
+        if len(s) > idx:
+            ord0 = ord(s[idx])
+            if ord0 == 0xfeff:
+                idx += 1
+            elif ord0 == 0xef and s[idx:idx + 3] == '\xef\xbb\xbf':
+                idx += 3
+>       return self.scan_once(s, idx=_w(s, idx).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       simplejson.errors.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+simplejson/decoder.py:430: JSONDecodeError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_decode.py::TestDecode::test_bytes_decode - simpl...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.05s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 9s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py\n@@\n-    elif not isinstance(s, bytes) and isinstance(s, (bytearray, binary_type)):\n+    elif type(s) is not bytes and isinstance(s, (bytearray, binary_type)):\n         s = bytes(s)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py
+```
+
+
+---
+
+<sub>⏱️ 2m 15s</sub>
+
+### ✅ `bash`
+
+**Run targeted pytest after bytes subtype fix**
+
+$ docker exec bugbash-a27c2cd8 bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs'
+
+<details>
+<summary>63 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+simplejson/tests/test_decode.py::TestDecode::test_bytes_decode FAILED
+
+=================================== FAILURES ===================================
+_________________________ TestDecode.test_bytes_decode _________________________
+
+self = <simplejson.tests.test_decode.TestDecode testMethod=test_bytes_decode>
+
+    def test_bytes_decode(self):
+        cls = json.decoder.JSONDecoder
+        data = b('"\xe2\x82\xac"')
+        self.assertEqual(cls().decode(data), u'\u20ac')
+        self.assertEqual(cls(encoding='latin1').decode(data), u'\xe2\x82\xac')
+        self.assertEqual(cls(encoding=None).decode(data), u'\u20ac')
+    
+        data = MisbehavingBytesSubtype(b('"\xe2\x82\xac"'))
+>       self.assertEqual(cls().decode(data), u'\u20ac')
+                         ^^^^^^^^^^^^^^^^^^
+
+simplejson/tests/test_decode.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simplejson/decoder.py:396: in decode
+    obj, end = self.raw_decode(s)
+               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simplejson.decoder.JSONDecoder object at 0x750682a79d50>
+s = 'bad __bytes__', idx = 0
+_w = <built-in method match of re.Pattern object at 0x750682e88ba0>, _PY3 = True
+
+    def raw_decode(self, s, idx=0, _w=WHITESPACE.match, _PY3=PY3):
+        """Decode a JSON document from ``s`` (a ``str`` or ``unicode``
+        beginning with a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+        Optionally, ``idx`` can be used to specify an offset in ``s`` where
+        the JSON document begins.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        if idx < 0:
+            # Ensure that raw_decode bails on negative indexes, the regex
+            # would otherwise mask this behavior. #98
+            raise JSONDecodeError('Expecting value', s, idx)
+        if _PY3 and not isinstance(s, str):
+            if isinstance(s, binary_types):
+                s = ensure_text(s, self.encoding)
+            else:
+                raise TypeError("Input string must be text, not %s"
+                                % type(s).__name__)
+        # strip UTF-8 bom
+        if len(s) > idx:
+            ord0 = ord(s[idx])
+            if ord0 == 0xfeff:
+                idx += 1
+            elif ord0 == 0xef and s[idx:idx + 3] == '\xef\xbb\xbf':
+                idx += 3
+>       return self.scan_once(s, idx=_w(s, idx).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       simplejson.errors.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+simplejson/decoder.py:430: JSONDecodeError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_decode.py::TestDecode::test_bytes_decode - simpl...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.05s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 23s</sub>
+
+### 💬 Copilot
+
+The subtype is overriding both `decode()` and `__bytes__`, so a normal `bytes(...)` cast still isn’t safe. I’m switching the coercion to use the buffer interface directly, which recovers the underlying raw bytes without trusting subtype methods.
+
+---
+
+<sub>⏱️ 2m 23s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py\n@@\n-    if isinstance(s, memoryview):\n-        s = bytes(s)\n-    elif type(s) is not bytes and isinstance(s, (bytearray, binary_type)):\n-        s = bytes(s)\n+    if isinstance(s, memoryview):\n+        s = s.tobytes()\n+    elif isinstance(s, bytearray):\n+        s = bytes(s)\n+    elif type(s) is not bytes and isinstance(s, binary_type):\n+        s = memoryview(s).tobytes()\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo/simplejson/compat.py
+```
+
+
+---
+
+<sub>⏱️ 2m 33s</sub>
+
+### ✅ `bash`
+
+**Run targeted pytest after buffer coercion fix**
+
+$ docker exec bugbash-a27c2cd8 bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_bytes_decode simplejson/tests/test_dump.py::TestDump::test_bytes_key simplejson/tests/test_dump.py::TestDump::test_bytes_nested simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding -xvs'
+
+<details>
+<summary>16 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+simplejson/tests/test_decode.py::TestDecode::test_bytes_decode PASSED
+simplejson/tests/test_dump.py::TestDump::test_bytes_key PASSED
+simplejson/tests/test_dump.py::TestDump::test_bytes_nested PASSED
+simplejson/tests/test_dump.py::TestDump::test_bytes_toplevel PASSED
+simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_c_encode_basestring_ascii PASSED
+simplejson/tests/test_encode_basestring_ascii.py::TestEncodeBaseStringAscii::test_py_encode_basestring_ascii PASSED
+simplejson/tests/test_scanstring.py::TestScanString::test_issue3623 PASSED
+simplejson/tests/test_unicode.py::TestUnicode::test_ensure_ascii_false_bytestring_encoding PASSED
+
+============================== 8 passed in 0.03s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 38s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__simplejson__binary-type-support__data-handling__2e5662e9_gpt-5.4_vtwdze4k/repo && git --no-pager diff -- simplejson/compat.py
+
+<details>
+<summary>38 lines</summary>
+
+```diff
+diff --git a/simplejson/compat.py b/simplejson/compat.py
+index 9277067..cb6c03b 100644
+--- a/simplejson/compat.py
++++ b/simplejson/compat.py
+@@ -2,8 +2,7 @@
+ """
+ import sys
+ 
+-# Standard encoding for text/binary conversions in the compat layer.
+-# Matches the default encoding used by simplejson for JSON documents.
++# Standard encoding for decoding JSON bytes into text in the compat layer.
+ COMPAT_ENCODING = 'utf-8'
+ 
+ if sys.version_info[0] < 3:
+@@ -26,8 +25,8 @@ else:
+     PY3 = True
+     from importlib import reload as reload_module
+     def b(s):
+-        """Convert a text string to bytes using the compat layer encoding."""
+-        return bytes(s, COMPAT_ENCODING)
++        """Convert a text string to bytes without changing byte values."""
++        return bytes(s, 'latin1')
+     from io import StringIO, BytesIO
+     text_type = str
+     binary_type = bytes
+@@ -50,8 +49,12 @@ def ensure_text(s, encoding=None):
+     if isinstance(s, text_type):
+         return s
+     if isinstance(s, memoryview):
++        s = s.tobytes()
++    elif isinstance(s, bytearray):
+         s = bytes(s)
+-    if isinstance(s, (bytes, bytearray)):
++    elif type(s) is not bytes and isinstance(s, binary_type):
++        s = memoryview(s).tobytes()
++    if isinstance(s, bytes):
+         return s.decode(encoding)
+     raise TypeError(
+         'expected text or bytes-like object, not %s' % type(s).__name__
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 48s</sub>
+
+### 💬 Copilot
+
+Fixed in `simplejson/compat.py`.
+
+The regression was the Python 3 compat helper `b()` switching from byte-preserving `latin1` to UTF-8, which turned programmatically constructed raw JSON bytes like `"\xe2\x82\xac"` into the garbled `â\x82¬` form before decoding. I changed `b()` back to a one-byte-preserving conversion and tightened `ensure_text()` so bytes subclasses are normalized through the buffer interface instead of trusting overridden `decode()` / `__bytes__()` methods.
+
+```diff
+diff --git a/simplejson/compat.py b/simplejson/compat.py
+index 9277067..cb6c03b 100644
+--- a/simplejson/compat.py
++++ b/simplejson/compat.py
+@@ -2,8 +2,7 @@
+ """
+ import sys
+ 
+-# Standard encoding for text/binary conversions in the compat layer.
+-# Matches the default encoding used by simplejson for JSON documents.
++# Standard encoding for decoding JSON bytes into text in the compat layer.
+ COMPAT_ENCODING = 'utf-8'
+ 
+ if sys.version_info[0] \< 3:
+@@ -26,8 +25,8 @@ else:
+     PY3 = True
+     from importlib import reload as reload_module
+     def b(s):
+-        """Convert a text string to bytes using the compat layer encoding."""
+-        return bytes(s, COMPAT_ENCODING)
++        """Convert a text string to bytes without changing byte values."""
++        return bytes(s, 'latin1')
+     from io import StringIO, BytesIO
+     text_type = str
+     binary_type = bytes
+@@ -50,8 +49,12 @@ def ensure_text(s, encoding=None):
+     if isinstance(s, text_type):
+         return s
+     if isinstance(s, memoryview):
++        s = s.tobytes()
++    elif isinstance(s, bytearray):
+         s = bytes(s)
+-    if isinstance(s, (bytes, bytearray)):
++    elif type(s) is not bytes and isinstance(s, binary_type):
++        s = memoryview(s).tobytes()
++    if isinstance(s, bytes):
+         return s.decode(encoding)
+     raise TypeError(
+         'expected text or bytes-like object, not %s' % type(s).__name__
+```
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
